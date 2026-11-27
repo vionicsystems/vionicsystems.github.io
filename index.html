@@ -2794,32 +2794,34 @@ document.querySelectorAll(".nav-links a").forEach(function(link) {
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// WhatsApp enquiry form
-document.getElementById("enquiryForm").addEventListener("submit", function(event) {
+// WhatsApp enquiry form - check if form exists
+const generalEnquiryForm = document.getElementById("enquiryForm");
 
-    event.preventDefault();
+if (generalEnquiryForm) {
+    generalEnquiryForm.addEventListener("submit", function(event) {
 
-    const name = document.getElementById("name").value.trim();
-    const company = document.getElementById("company").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const requirement = document.getElementById("requirement").value.trim();
+        event.preventDefault();
 
-    const message =
-        "Hello Vionic Systems,%0A%0A" +
-        "I would like to make an enquiry.%0A%0A" +
-        "Name: " + encodeURIComponent(name) + "%0A" +
-        "Company: " + encodeURIComponent(company || "Not provided") + "%0A" +
-        "Contact Number: " + encodeURIComponent(phone) + "%0A" +
-        "Email: " + encodeURIComponent(email || "Not provided") + "%0A" +
-        "Requirement: " + encodeURIComponent(requirement);
+        const name = document.getElementById("name").value.trim();
+        const company = document.getElementById("company").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const requirement = document.getElementById("requirement").value.trim();
 
-    const whatsappURL = "https://wa.me/917385398355?text=" + message;
+        const message =
+            "Hello Vionic Systems,%0A%0A" +
+            "I would like to make an enquiry.%0A%0A" +
+            "Name: " + encodeURIComponent(name) + "%0A" +
+            "Company: " + encodeURIComponent(company || "Not provided") + "%0A" +
+            "Contact Number: " + encodeURIComponent(phone) + "%0A" +
+            "Email: " + encodeURIComponent(email || "Not provided") + "%0A" +
+            "Requirement: " + encodeURIComponent(requirement);
 
-    window.open(whatsappURL, "_blank");
+        const whatsappURL = "https://wa.me/917385398355?text=" + message;
 
-});
-
+        window.open(whatsappURL, "_blank");
+    });
+}
 
 // Product cards: open a product-specific enquiry form.
 const productEnquiryModal = document.getElementById("productEnquiryModal");
