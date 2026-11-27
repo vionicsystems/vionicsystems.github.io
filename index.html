@@ -1881,6 +1881,23 @@ section {
 #contact .contact-map {
     margin-top: 0;
 }
+    /* BRANDS WE WORK WITH - MOBILE: 4 LOGOS PER ROW */
+@media (max-width: 768px) {
+    #brands .brand-logos {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px 8px;
+        align-items: center;
+        justify-items: center;
+    }
+
+    #brands .brand-logos img {
+        width: 100%;
+        max-width: 75px;
+        height: 45px;
+        object-fit: contain;
+    }
+}
 </style>
 </head>
 
