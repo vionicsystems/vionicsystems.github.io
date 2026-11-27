@@ -2856,18 +2856,7 @@ document.querySelectorAll(".product-card").forEach(function(card) {
         }
     });
 });
-// MOBILE ONLY - Make Click to Enquire respond to touch
-if (window.matchMedia("(max-width: 768px)").matches) {
-    document.querySelectorAll(".product-card").forEach(function(card) {
-        card.addEventListener("touchend", function(event) {
-            if (event.cancelable) {
-                event.preventDefault();
-            }
 
-            openProductEnquiry(card);
-        }, { passive: false });
-    });
-}
 closeProductEnquiry.addEventListener("click", closeProductEnquiryModal);
 
 productEnquiryModal.addEventListener("click", function(event) {
